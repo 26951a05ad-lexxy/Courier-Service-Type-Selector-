@@ -1,0 +1,32 @@
+Ignoring PORT="0" because it is not a usable port; using 8081 instead.
+
+  Parcelis - Courier Service Type Selector
+  Server running at http://127.0.0.1:8081
+  Press Ctrl + C to stop.
+
+GET /
+GET /services
+GET /quote
+GET /how-it-works
+GET /about
+GET /style.css
+GET /nope
+POST /quote
+POST /quote
+POST /quote
+POST /quote
+POST /quote
+POST /quote
+POST /quote
+POST /quote
+POST /quote
+GET /
+GET /
+GET /
+GET /style.css
+GET /
+GET /style.css
+GET /favicon.ico
+GET /
+GET /style.css
+GET /favicon.ico

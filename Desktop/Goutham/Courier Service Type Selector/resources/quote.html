@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Get an instant courier quote: choose a service, enter parcel weight and destination zone. Java validates the input and calculates the full price breakdown.">
+  <title>Get a Quote — Parcelis</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          Parcelis
+          <span class="brand-sub">Courier Intelligence</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/services">Services</a>
+        <a class="nav-link" href="/quote" aria-current="page">Get a Quote</a>
+        <a class="nav-link" href="/how-it-works">How It Works</a>
+        <a class="nav-link" href="/about">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="/quote">Get a Quote</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-copy reveal">
+          <span class="eyebrow">Quote calculator</span>
+          <h1 class="h1">Build your quote</h1>
+          <p class="lead">
+            Choose a courier service, tell us the parcel weight and pick the destination zone.
+            Everything is verified and calculated in Java before it reaches your screen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container quote-layout">
+
+        <div class="card form-card reveal">
+          <div class="form-head">
+            <h2 class="card-title">Parcel details</h2>
+            <span class="badge badge-soft">Server-validated</span>
+          </div>
+
+          {{ERROR_SUMMARY}}
+
+          <form action="/quote" method="post" class="quote-form">
+            <div class="field">
+              <label for="service">Courier service</label>
+              <select id="service" name="service" required>
+                <option value="">Choose a courier service</option>
+                {{SERVICE_OPTIONS}}
+              </select>
+              <p class="hint">Standard for value, Express for balance, Same-Day for urgency.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="weight">Parcel weight (kg)</label>
+                <input type="number" id="weight" name="weight" value="{{WEIGHT_VALUE}}"
+                       placeholder="e.g. 1.5" step="0.01" min="0" required
+                       inputmode="decimal" aria-describedby="weight-hint">
+                <p class="hint" id="weight-hint">Weight is charged per kilogram, prorated with two decimals.</p>
+              </div>
+
+              <div class="field">
+                <label for="zone">Destination zone</label>
+                <select id="zone" name="zone" required>
+                  <option value="">Choose a destination zone</option>
+                  {{ZONE_OPTIONS}}
+                </select>
+                <p class="hint">Zone A nearby, Zone B regional, Zone C remote.</p>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-block">Calculate Quote <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="form-footnote">
+              Prices use the fixed prototype rate card and always show two decimal places.
+            </p>
+          </form>
+        </div>
+
+        <div class="reveal d1">
+          {{RESULT_PANEL}}
+        </div>
+
+      </div>
+
+      <div class="container">
+        <div class="grid-3 formula-grid">
+          <div class="card mini-card reveal">
+            <span class="mini-label">Step 1</span>
+            <h3 class="card-title">Base charge</h3>
+            <p class="card-text">A fixed handling charge for the service you selected.</p>
+          </div>
+          <div class="card mini-card reveal d1">
+            <span class="mini-label">Step 2</span>
+            <h3 class="card-title">Weight charge</h3>
+            <p class="card-text">Parcel weight multiplied by the per-kilogram rate of the service.</p>
+          </div>
+          <div class="card mini-card reveal d2">
+            <span class="mini-label">Step 3</span>
+            <h3 class="card-title">Zone fee</h3>
+            <p class="card-text">A distance surcharge for nearby, regional or remote delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">Parcelis<span class="brand-sub">Courier Intelligence</span></span>
+        </a>
+        <p>A premium courier selection experience: compare services, price a parcel and ship with clarity.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/quote">Get a Quote</a>
+        <a href="/how-it-works">How It Works</a>
+        <a href="/about">About</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Parcelis · College hackathon prototype</p>
+      <p>Rates are illustrative fixed prototype values, not live carrier tariffs.</p>
+    </div>
+  </footer>
+</body>
+</html>

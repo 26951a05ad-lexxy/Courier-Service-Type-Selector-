@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How the Parcelis courier selector works: choose a service, enter parcel weight and destination zone, then receive an instant Java-calculated quote.">
+  <title>How It Works — Parcelis</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          Parcelis
+          <span class="brand-sub">Courier Intelligence</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/services">Services</a>
+        <a class="nav-link" href="/quote">Get a Quote</a>
+        <a class="nav-link" href="/how-it-works" aria-current="page">How It Works</a>
+        <a class="nav-link" href="/about">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="/quote">Get a Quote</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-copy reveal">
+          <span class="eyebrow">The process</span>
+          <h1 class="h1">From parcel to price in three steps</h1>
+          <p class="lead">
+            No accounts, no scripts, no waiting. Each step is a normal HTML form submitted to the
+            Java server, which validates the input and returns a complete quote.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="steps-title">
+      <div class="container">
+        <h2 class="sr-only" id="steps-title">Three steps to your quote</h2>
+        <div class="steps">
+          <article class="card step-card reveal">
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3 class="step-title">Choose your courier service</h3>
+            <p class="card-text">
+              Standard for affordable everyday parcels, Express for a 1–2 day window, or Same-Day
+              when the parcel cannot wait until tomorrow.
+            </p>
+            <a class="card-link" href="/services">Compare the services <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card step-card reveal d1">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3 class="step-title">Enter weight and destination zone</h3>
+            <p class="card-text">
+              Give the parcel weight in kilograms and pick the zone: nearby, regional or remote.
+              Java checks every value again before calculating anything.
+            </p>
+            <a class="card-link" href="/quote">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card step-card reveal d2">
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3 class="step-title">Get your instant quote</h3>
+            <p class="card-text">
+              Receive the base charge, weight charge, zone fee, total amount and delivery estimate
+              in a single, clearly structured result panel.
+            </p>
+            <a class="card-link" href="/quote">Calculate a quote <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <div class="split split--top">
+          <div class="card pad-lg reveal">
+            <span class="eyebrow">What the server checks</span>
+            <h2 class="h2-sm">Validation before calculation</h2>
+            <ul class="check-list">
+              <li>The courier service must exist in the catalog.</li>
+              <li>The parcel weight must be a number greater than zero.</li>
+              <li>The destination zone must be A, B or C.</li>
+              <li>Invalid input never produces a quote — you get clear messages instead.</li>
+            </ul>
+          </div>
+          <div class="card pad-lg formula-card reveal d1">
+            <span class="eyebrow">The formula</span>
+            <p class="formula">Total = base charge + (weight × per-kg rate) + zone fee</p>
+            <p class="card-text">
+              Example: Express, 1.5 kg, Zone B — ₹80.00 + ₹52.50 + ₹40.00 = <strong class="inline-total">₹172.50</strong>,
+              estimated delivery 1–2 days.
+            </p>
+            <a class="btn btn-primary" href="/quote">Try it with your parcel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">Parcelis<span class="brand-sub">Courier Intelligence</span></span>
+        </a>
+        <p>A premium courier selection experience: compare services, price a parcel and ship with clarity.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/quote">Get a Quote</a>
+        <a href="/how-it-works">How It Works</a>
+        <a href="/about">About</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Parcelis · College hackathon prototype</p>
+      <p>Rates are illustrative fixed prototype values, not live carrier tariffs.</p>
+    </div>
+  </footer>
+</body>
+</html>

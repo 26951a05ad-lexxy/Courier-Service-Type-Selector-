@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About the Parcelis courier service selector: a Java 17 object-oriented project using the built-in HTTP server, HTML and CSS.">
+  <title>About — Parcelis</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          Parcelis
+          <span class="brand-sub">Courier Intelligence</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/services">Services</a>
+        <a class="nav-link" href="/quote">Get a Quote</a>
+        <a class="nav-link" href="/how-it-works">How It Works</a>
+        <a class="nav-link" href="/about" aria-current="page">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="/quote">Get a Quote</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-copy reveal">
+          <span class="eyebrow">About the project</span>
+          <h1 class="h1">A courier selector built on clean Java</h1>
+          <p class="lead">
+            Parcelis is a self-contained college hackathon project: a premium interface on top of a
+            small, readable Java 17 object-oriented backend that does all of the work.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container about-grid">
+
+        <article class="card pad-lg about-card about-card--wide reveal">
+          <span class="eyebrow">Overview</span>
+          <h2 class="h2-sm">What this application does</h2>
+          <p class="card-text">
+            Users explore three courier services, compare delivery speeds and pricing, then price a
+            parcel by entering its weight and destination zone. The server validates the input,
+            calculates every charge with <code>BigDecimal</code> and renders a complete quote with a
+            delivery estimate.
+          </p>
+          <p class="card-text">
+            There is no JavaScript, no database and no external dependency. Pages are ordinary HTML
+            documents, styled with a single hand-written CSS file and served by Java's built-in
+            <code>com.sun.net.httpserver.HttpServer</code>.
+          </p>
+        </article>
+
+        <article class="card pad-lg about-card reveal d1">
+          <span class="eyebrow">Objective</span>
+          <h2 class="h2-sm">Why it exists</h2>
+          <p class="card-text">
+            The goal is to demonstrate that a polished product experience and a beginner-friendly
+            object-oriented design can live in the same small codebase — with server-side rendering
+            instead of client-side scripting.
+          </p>
+        </article>
+
+        <article class="card pad-lg about-card reveal">
+          <span class="eyebrow">Technology</span>
+          <h2 class="h2-sm">Java 17, HTML, CSS</h2>
+          <ul class="tag-list">
+            <li class="tag">Java 17</li>
+            <li class="tag">HttpServer</li>
+            <li class="tag">HTML5</li>
+            <li class="tag">CSS3</li>
+            <li class="tag">BigDecimal</li>
+            <li class="tag">No JavaScript</li>
+          </ul>
+          <p class="card-text">
+            Forms submit with GET and POST, navigation uses ordinary links and each page is rendered
+            by Java from the files in the resources folder.
+          </p>
+        </article>
+
+        <article class="card pad-lg about-card about-card--wide reveal d1">
+          <span class="eyebrow">Object-oriented design</span>
+          <h2 class="h2-sm">Concepts in use</h2>
+          <div class="oop-grid">
+            <div class="oop-item">
+              <h3 class="card-title">Encapsulation</h3>
+              <p class="card-text">Parcel weight and zone are private fields on <code>Shipment</code>, reachable only through getters.</p>
+            </div>
+            <div class="oop-item">
+              <h3 class="card-title">Inheritance</h3>
+              <p class="card-text"><code>StandardShipment</code>, <code>ExpressShipment</code> and <code>SameDayShipment</code> extend the abstract base class.</p>
+            </div>
+            <div class="oop-item">
+              <h3 class="card-title">Method overriding</h3>
+              <p class="card-text">Each subclass overrides pricing and delivery-estimate methods with its own rates.</p>
+            </div>
+            <div class="oop-item">
+              <h3 class="card-title">Polymorphism</h3>
+              <p class="card-text">The catalog and quote renderer work with <code>Shipment</code> references, never concrete classes.</p>
+            </div>
+            <div class="oop-item">
+              <h3 class="card-title">Abstraction</h3>
+              <p class="card-text">The base class defines what a shipment must provide without dictating how each service prices it.</p>
+            </div>
+            <div class="oop-item">
+              <h3 class="card-title">Collections</h3>
+              <p class="card-text">An <code>ArrayList&lt;Shipment&gt;</code> in the catalog drives the service dropdown.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card pad-lg about-card reveal">
+          <span class="eyebrow">Pricing model</span>
+          <h2 class="h2-sm">Fixed prototype rates</h2>
+          <p class="card-text">
+            All charges are illustrative fixed values stored in the Java source: a base charge and a
+            per-kilogram rate per service, plus a zone fee for nearby, regional or remote delivery.
+            They are not connected to live carrier tariffs.
+          </p>
+          <p class="card-text formula-inline">Total = base + (weight × per-kg rate) + zone fee</p>
+        </article>
+
+        <article class="card pad-lg about-card reveal d1">
+          <span class="eyebrow">Disclaimer</span>
+          <h2 class="h2-sm">Demonstration only</h2>
+          <p class="card-text">
+            This is an academic prototype. Quotes are not commercial offers, no parcels are booked,
+            no payments are processed and no personal data is stored. Illustrative rates may not
+            reflect real-world courier pricing.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <span class="eyebrow">See it in action</span>
+            <h2 class="h2">Price a real parcel in seconds</h2>
+            <p class="lead">The whole calculation runs in Java — the browser only renders the result.</p>
+          </div>
+          <a class="btn btn-primary" href="/quote">Calculate Your Quote <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">Parcelis<span class="brand-sub">Courier Intelligence</span></span>
+        </a>
+        <p>A premium courier selection experience: compare services, price a parcel and ship with clarity.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/quote">Get a Quote</a>
+        <a href="/how-it-works">How It Works</a>
+        <a href="/about">About</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Parcelis · College hackathon prototype</p>
+      <p>Rates are illustrative fixed prototype values, not live carrier tariffs.</p>
+    </div>
+  </footer>
+</body>
+</html>
